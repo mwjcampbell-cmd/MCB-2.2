@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Matty Campbell Building</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>Matty Campbell Building</h1>
+</header>
+
+<main>
+  <!-- Home -->
+  <section id="home" class="active">
+    <h2>Dashboard</h2>
+    <h3>Upcoming Events</h3>
+    <div id="homeEvents"></div>
+    <h3>Recent Work Logs</h3>
+    <div id="homeLogs"></div>
+    <h3>Pending Materials</h3>
+    <div id="homeMaterials"></div>
+  </section>
+
+  <!-- Work Log -->
+  <section id="work">
+    <h2>Work Log</h2>
+    <div class="panel">
+      <label for="logDate">Date</label>
+      <input type="date" id="logDate" />
+      <label for="logSite">Job Site</label>
+      <select id="logSite"></select>
+      <label>Tasks</label>
+      <div id="taskRows"></div>
+      <button class="btn ghost" onclick="addTaskRow()">+ Add Task Row</button>
+      <label for="logNotes">Notes</label>
+      <textarea id="logNotes" placeholder="Notes (optional)"></textarea>
+      <div class="row">
+        <button id="saveLogBtn" class="btn primary" onclick="saveLog()">Add Log</button>
+        <button id="cancelLogBtn" class="btn" onclick="cancelLogEdit()" style="display:none;">Cancel Edit</button>
+      </div>
+    </div>
+    <div id="logsList"></div>
+  </section>
+
+  <!-- Job Sites -->
+  <section id="sites">
+    <h2>Job Sites</h2>
+    <div class="panel">
+      <input type="hidden" id="editSiteIndex" />
+      <label for="siteName">Name</label>
+      <input id="siteName" placeholder="e.g. 12 Example St – Kitchen Reno" />
+      <label for="siteAddress">Address</label>
+      <input id="siteAddress" placeholder="Address" />
+      <label for="siteContact">Contact Info</label>
+      <input id="siteContact" placeholder="Name / Phone / Email" />
+      <label for="siteNotes">Notes</label>
+      <textarea id="siteNotes" placeholder="Notes"></textarea>
+      <div class="row">
+        <button id="saveSiteBtn" class="btn primary" onclick="saveSite()">Add Site</button>
+        <button id="cancelSiteBtn" class="btn" onclick="cancelSiteEdit()" style="display:none;">Cancel Edit</button>
+      </div>
+    </div>
+    <div id="sitesList"></div>
+  </section>
+
+  <!-- Tasks -->
+  <section id="tasks">
+    <h2>Tasks</h2>
+    <div class="panel">
+      <input type="hidden" id="editTaskIndex" />
+      <label for="newTask">New Task</label>
+      <input id="newTask" placeholder="e.g. Framing, Gib, Painting" />
+      <div class="row">
+        <button id="addTaskBtn" class="btn primary" onclick="addTask()">Add Task</button>
+        <button id="updateTaskBtn" class="btn primary" onclick="updateTask()" style="display:none;">Update Task</button>
+        <button id="cancelTaskBtn" class="btn" onclick="cancelTaskEdit()" style="display:none;">Cancel</button>
+      </div>
+    </div>
+    <div id="tasksList"></div>
+  </section>
+
+  <!-- Calendar -->
+  <section id="calendar">
+    <h2>Calendar</h2>
+    <div class="panel">
+      <input type="hidden" id="editEventIndex" />
+      <label for="eventTitle">Title</label>
+      <input id="eventTitle" />
+      <label for="eventDateTime">Date & Time</label>
+      <input type="datetime-local" id="eventDateTime" />
+      <label for="eventSite">Job Site</label>
+      <select id="eventSite"></select>
+      <label for="eventNotes">Notes</label>
+      <textarea id="eventNotes"></textarea>
+      <div class="row">
+        <button id="saveEventBtn" class="btn primary" onclick="saveEvent()">Add Event</button>
+        <button id="cancelEventBtn" class="btn" onclick="cancelEventEdit()" style="display:none;">Cancel Edit</button>
+      </div>
+    </div>
+    <div id="eventsList"></div>
+  </section>
+
+  <!-- Materials -->
+  <section id="materials">
+    <h2>Materials</h2>
+    <div class="panel">
+      <input type="hidden" id="editMaterialIndex" />
+      <label for="matName">Material</label>
+      <input id="matName" />
+      <label for="matSite">Job Site</label>
+      <select id="matSite"></select>
+      <label for="matDue">Due Date</label>
+      <input type="date" id="matDue" />
+      <label for="matNotes">Notes</label>
+      <textarea id="matNotes"></textarea>
+      <label>Status</label>
+      <select id="matStatus">
+        <option>Pending</option>
+        <option>Confirmed</option>
+      </select>
+      <div class="row">
+        <button id="saveMaterialBtn" class="btn primary" onclick="saveMaterial()">Add Material</button>
+        <button id="cancelMaterialBtn" class="btn" onclick="cancelMaterialEdit()" style="display:none;">Cancel Edit</button>
+      </div>
+    </div>
+    <div id="materialsList"></div>
+  </section>
+
+  <!-- Cutting List -->
+  <section id="cutting">
+    <h2>Cutting List</h2>
+    <div class="panel">
+      <input type="hidden" id="editCutIndex" />
+      <label for="cuttingItem">Item</label>
+      <input id="cuttingItem" placeholder="Enter cutting item" />
+      <div class="row">
+        <button id="addCutBtn" class="btn primary" onclick="addCuttingItem()">Add</button>
+        <button id="updateCutBtn" class="btn primary" onclick="updateCuttingItem()" style="display:none;">Update</button>
+        <button id="cancelCutBtn" class="btn" onclick="cancelCuttingEdit()" style="display:none;">Cancel</button>
+      </div>
+    </div>
+    <div id="cuttingList"></div>
+  </section>
+
+  <!-- Reports -->
+  <section id="reports">
+    <h2>Reports</h2>
+    <div class="panel">
+      <label for="reportSite">Select Site</label>
+      <select id="reportSite" onchange="renderReport()"></select>
+    </div>
+    <div id="reportOutput"></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings">
+    <h2>Settings</h2>
+    <div class="panel">
+      <button class="btn primary" onclick="clearAllData()">Clear All Data</button>
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-nav">
+  <div class="bottom-menu">
+    <button id="menuBtn" aria-haspopup="true" aria-expanded="false">☰ Menu</button>
+  </div>
+  <div id="menuDropdown" class="menu-dropdown" aria-hidden="true">
+    <button onclick="show('home'); toggleMenu(false)">Home</button>
+    <button onclick="show('work'); toggleMenu(false)">Work Log</button>
+    <button onclick="show('sites'); toggleMenu(false)">Job Sites</button>
+    <button onclick="show('tasks'); toggleMenu(false)">Tasks</button>
+    <button onclick="show('calendar'); toggleMenu(false)">Calendar</button>
+    <button onclick="show('materials'); toggleMenu(false)">Materials</button>
+    <button onclick="show('cutting'); toggleMenu(false)">Cutting List</button>
+    <button onclick="show('reports'); toggleMenu(false)">Reports</button>
+    <button onclick="show('settings'); toggleMenu(false)">Settings</button>
+  </div>
+</nav>
+
+<script src="main.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
+</script>
+</body>
+</html>
